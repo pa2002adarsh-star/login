@@ -1,15 +1,16 @@
 import{ test, expect } from '@playwright/test';
 test("login",async ({ page }) => {
-    await page.goto("https://www.saucedemo.com/");
-    await expect(page).toHaveTitle("Swag Labs");
-    await page.getByPlaceholder("username").fill("standard_user");
-    await page.getByPlaceholder("password").fill("secret_sauce");
-    await page.locator("#login-button").click();
-    //await attribute we use-page.locator("# attribute value") if id
-//attribute we use-page.locator(". attribute value") if class
-    await page.waitForTimeout(5000);
-    await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+    await page.goto("https://keralaproperty.in/");
+    await expect(page).toHaveTitle("Kerala Real Estate Website | Kerala Property");
+    await page.locator("xpath=/html/body/header/div[1]/div/a[1]").click()
+    await page.locator('#ulogin').fill('abcd@gmail.com')
+    await page.locator('#upass').fill('acdc22')
+    await page.locator('#sub_logbtn').click();
+    let dropdown=page.locator("#salecategory");
+    await dropdown.selectOption({label:"Builders Projects"});
+    await page.waitForTimeout(3000);
 });
+ 
 
 
 
